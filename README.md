@@ -53,34 +53,34 @@ As part of this research, a systematic audit was conducted to verify the authent
 **Siren's Song in the AI Ocean: A Survey on Hallucination in Large Language Models**
 *Zhang et al., 2023, arXiv*
 [Paper](https://arxiv.org/abs/2309.01219)
-> A comprehensive review categorizing LLM hallucinations and detailing modern detection, explanation, and mitigation strategies.
+> A thorough analysis that classifies LLM hallucinations and describes current methods for detection, explanation, and mitigation.
 
 **A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions**
 *Huang et al., 2023, ACM Transactions on Information Systems*
 [Paper](https://arxiv.org/abs/2311.05232)
-> Proposes an innovative taxonomy for LLM hallucinations, focusing specifically on factuality and faithfulness in open-ended generation systems.
+> Focuses on factuality and faithfulness in open-ended generation systems and offers a novel taxonomy for LLM hallucinations.
 
 **Survey of Hallucination in Natural Language Generation**
 *Ji et al., 2023, ACM Computing Surveys*
 [Paper / DOI](https://dl.acm.org/doi/10.1145/3571730)
-> A foundational survey that broadly defines factual discrepancies in natural language generation, providing critical context for how modern LLMs are evaluated.
+> A basic survey that provides crucial background for the assessment of contemporary LLMs by establishing a comprehensive definition of factual differences in natural language generation.
 
 **ChatGPT in medicine: an overview of its applications, advantages, limitations, future prospects, and ethical considerations**
 *Sallam, 2023, Frontiers in Medicine*
 [Paper / DOI](https://doi.org/10.3389/fmed.2023.1166020)
-> Reviews the integration of LLMs in biomedical settings, highlighting the strict necessity for factual accuracy to prevent clinical errors.
+> Examines how LLMs are incorporated into biomedical contexts, emphasizing the critical need for factual accuracy to avoid clinical errors.
 
 ### Foundational Papers:
 
 **Measuring Massive Multitask Language Understanding**
 *Hendrycks et al., 2020, ICLR*
 [Paper](https://arxiv.org/abs/2009.03300)
-> Introduces MMLU, a foundational benchmark used to measure the knowledge and problem-solving abilities of LLMs across STEM and humanities subjects.
+> The MMLU, a fundamental benchmark used to assess LLMs' knowledge and problem-solving skills in a variety of STEM and humanities topics.
 
 **TruthfulQA: Measuring How Models Mimic Human Falsehoods**
 *Lin et al., 2021, ACL*
 [Paper](https://arxiv.org/abs/2109.07958)
-> Establishes a critical benchmark demonstrating that larger models can sometimes be more prone to generating false, yet highly confident, answers.
+> Creates a crucial benchmark that shows how larger models may occasionally be more likely to produce erroneous but extremely confident responses.
 
 **Chain-of-Thought Prompting Elicits Reasoning in Large Language Models**
 *Wei et al., 2022, NeurIPS*
@@ -159,16 +159,95 @@ As part of this research, a systematic audit was conducted to verify the authent
 ---
 
 ## Datasets
-[Content coming soon]
+**1. PubMedQA**
+*   **Source:** Hugging Face / GitHub
+*   **Description:** A biomedical question-answering dataset collected from PubMed abstracts, featuring expert-annotated and artificially generated yes/no/maybe questions.
+*   **Application:** Evaluating the factual reasoning and quantitative comprehension of LLMs on scientific medical literature.
+*   **Link:** [PubMedQA on Hugging Face](https://huggingface.co/datasets/bigbio/pubmed_qa)
+
+**2. SciBench Dataset**
+*   **Source:** GitHub
+*   **Description:** A curated dataset of open-ended, free-response college-level scientific problems sourced from textbooks in chemistry, physics, and mathematics.
+*   **Application:** Testing multi-step quantitative reasoning, complex numerical computation, and domain-specific knowledge application in LLMs.
+*   **Link:** [SciBench on GitHub](https://github.com/mandyyyyii/scibench)
+
+**3. MedQA (USMLE Benchmark)**
+*   **Source:** Hugging Face / GitHub
+*   **Description:** A dataset containing complex multiple-choice questions sourced from the United States Medical Licensing Examination (USMLE).
+*   **Application:** Assessing the medical knowledge retrieval and diagnostic reasoning capabilities of large language models.
+*   **Link:** [MedQA on Hugging Face](https://huggingface.co/datasets/shuyuej/MedQA-USMLE-Benchmark)
 
 ## Tools and Libraries
-[Content coming soon]
+**1. Language Model Evaluation Harness (EleutherAI)**
+*   **Purpose:** A single framework for testing generative language models on a wide range of assessment tasks, such as factual benchmarks and STEM reasoning.
+*   **Link:** [GitHub - lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness)
+
+**2. TruLens**
+*   **Purpose:** A software tool with particular measures for groundedness and factual relevance to detect hallucinations is used to assess and monitor the operation of LLM applications.
+*   **Link:** [TruLens Official Site](https://www.trulens.org/)
+
+**3. Ragas (Retrieval Augmented Generation Assessment)**
+*   **Purpose:** A system that offers measures (such as answer relevance and faithfulness) to thoroughly assess RAG processes, guaranteeing that LLMs adhere to scientific settings without inventing anything.
+*   **Link:** [GitHub - ragas](https://github.com/explodinggradients/ragas)
+
+**4. OpenAI Evals**
+*   **Purpose:** An open-source system for assessing LLMs that enables academics to produce unique datasets and standards for rigorous fact-checking and scientific reasoning.
+*   **Link:** [GitHub - evals](https://github.com/openai/evals)
+
+**5. DeepEval**
+*   **Purpose:** An open-source framework for evaluating LLMs with pre-built, reliable measures for factuality, answer correctness, and hallucinations.
+*   **Link:** [GitHub - deepeval](https://github.com/confident-ai/deepeval)
 
 ## GitHub Implementations
-[Content coming soon]
+**1. FActScore Official Implementation**
+*   **What it implements:** The official code for the EMNLP 2023 paper "FActScore," providing an automated pipeline using retrieval and language models to compute fine-grained factual precision.
+*   **Why it is relevant:** It allows researchers to reproduce atomic fact evaluations on their own long-form scientific text generations to see exactly which claims are unsupported.
+*   **Link:** [FActScore on GitHub](https://github.com/shmsw25/factscore)
+
+**2. SciBench Benchmark Suite**
+*   **What it implements:** The evaluation protocol and dataset loaders for the SciBench framework, including zero-shot and Chain-of-Thought testing scripts for multi-step scientific calculations.
+*   **Why it is relevant:** It provides the exact code needed to reproduce college-level STEM reasoning evaluations and pinpoint specific calculation failures in LLMs.
+*   **Link:** [SciBench on GitHub](https://github.com/mandyyyyii/scibench)
+
+**3. ChemCrow**
+*   **What it implements:** An open-source package (built with LangChain) designed to augment large language models with external chemistry tools, like RDKit and PubChem.
+*   **Why it is relevant:** It demonstrates a practical implementation of "tool-use" to mitigate factual hallucinations in complex, reasoning-intensive chemistry tasks.
+*   **Link:** [ChemCrow on GitHub](https://github.com/ur-whitelab/chemcrow-public)
+
+**4. HaluEval Evaluation Scripts**
+*   **What it implements:** A large-scale collection of generated hallucinations and the evaluation scripts necessary to test whether LLMs can detect fabricated information.
+*   **Why it is relevant:** It directly addresses the core hallucination problem by providing the code to train and benchmark hallucination-recognition capabilities in AI models.
+*   **Link:** [HaluEval on GitHub](https://github.com/RUCAIBox/HaluEval)
+
+**5. ScienceQA**
+*   **What it implements:** The baseline models and multimodal data structures for evaluating AI on science questions that require both textual and visual understanding.
+*   **Why it is relevant:** It expands factual benchmarking beyond just text, which is critical for disciplines like biology and physics that rely heavily on diagrams and charts.
+*   **Link:** [ScienceQA on GitHub](https://github.com/lupantech/ScienceQA)
 
 ## Tutorials
-[Content coming soon]
+**1. FActScore Official Implementation**
+*   **What it implements:** The official code for the EMNLP 2023 paper "FActScore," providing an automated pipeline using retrieval and language models to compute fine-grained factual precision.
+*   **Why it is relevant:** It allows researchers to reproduce atomic fact evaluations on their own long-form scientific text generations to see exactly which claims are unsupported.
+*   **Link:** [FActScore on GitHub](https://github.com/shmsw25/factscore)
+
+**2. SciBench Benchmark Suite**
+*   **What it implements:** The evaluation protocol and dataset loaders for the SciBench framework, including zero-shot and Chain-of-Thought testing scripts for multi-step scientific calculations.
+*   **Why it is relevant:** It provides the exact code needed to reproduce college-level STEM reasoning evaluations and pinpoint specific calculation failures in LLMs.
+*   **Link:** [SciBench on GitHub](https://github.com/mandyyyyii/scibench)
+
+**3. ChemCrow**
+*   **What it implements:** An open-source package (built with LangChain) designed to augment large language models with external chemistry tools, like RDKit and PubChem.
+*   **Why it is relevant:** It demonstrates a practical implementation of "tool-use" to mitigate factual hallucinations in complex, reasoning-intensive chemistry tasks.
+*   **Link:** [ChemCrow on GitHub](https://github.com/ur-whitelab/chemcrow-public)
+
+**4. HaluEval Evaluation Scripts**
+*   **What it implements:** A large-scale collection of generated hallucinations and the evaluation scripts necessary to test whether LLMs can detect fabricated information.
+*   **Why it is relevant:** It directly addresses the core hallucination problem by providing the code to train and benchmark hallucination-recognition capabilities in AI models.
+*   **Link:** [HaluEval on GitHub](https://github.com/RUCAIBox/HaluEval)
+
+**5. ScienceQA**
+*   **What it implements:** The baseline models and multimodal data structures for evaluating AI on science questions that require both textual and visual understanding.
+*   **Why it is relevant:** It expands factual benchmarking beyond just text, which is critical for disciplines like biology and physics that rely heavily on diagrams and charts.
+*   **Link:** [ScienceQA on GitHub](https://github.com/lupantech/ScienceQA)
 
 ## License
-This repository is licensed under the MIT License.
